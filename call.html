@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call RFS Sports</title>
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#111111; color:#FFFFFF; font-family:Arial, Helvetica, sans-serif; }
+  .card { text-align:center; padding:32px 28px; max-width:360px; width:90%; background:#1A1A1A; border:1px solid #2E2E2E; border-radius:10px; }
+  .logo { width:160px; height:auto; margin-bottom:20px; }
+  .num { font-size:24px; font-weight:bold; letter-spacing:0.5px; margin:0 0 20px 0; color:#FFFFFF; }
+  .btn { display:inline-block; padding:12px 22px; margin:6px; border-radius:6px; font-size:15px; font-weight:bold; text-decoration:none; cursor:pointer; border:none; }
+  .call { background:#FFFFFF; color:#111111; }
+  .copy { background:#2E2E2E; color:#FFFFFF; }
+  .note { margin-top:16px; font-size:12px; color:#9A9A9A; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="logo" src="https://seancicon.github.io/rfs-signatures/rfs-logo-white.png" alt="RFS Sports">
+  <p class="num" id="numDisplay"></p>
+  <div>
+    <a class="btn call" id="callBtn" href="#">Call Now</a>
+    <button class="btn copy" id="copyBtn" type="button">Copy Number</button>
+  </div>
+  <p class="note" id="statusNote">Opening your phone app...</p>
+</div>
+<script>
+(function() {
+  var raw = new URLSearchParams(window.location.search).get("n") || "";
+  var digits = raw.replace(/[^0-9]/g, "");
+  if (digits.length === 10) {
+    var formatted = digits.slice(0,3) + "-" + digits.slice(3,6) + "-" + digits.slice(6);
+    var tel = "+1" + digits;
+  } else if (digits.length === 11 && digits[0] === "1") {
+    var formatted = digits.slice(1,4) + "-" + digits.slice(4,7) + "-" + digits.slice(7);
+    var tel = "+" + digits;
+  } else {
+    var formatted = digits || "No number provided";
+    var tel = digits ? "+" + digits : "";
+  }
+  document.getElementById("numDisplay").textContent = formatted;
+  var callBtn = document.getElementById("callBtn");
+  var copyBtn = document.getElementById("copyBtn");
+  var note = document.getElementById("statusNote");
+  if (tel) {
+    callBtn.href = "tel:" + tel;
+    window.location.href = "tel:" + tel;
+    copyBtn.addEventListener("click", function() {
+      navigator.clipboard.writeText(formatted).then(function() {
+        copyBtn.textContent = "Copied!";
+        setTimeout(function() { copyBtn.textContent = "Copy Number"; }, 1800);
+      });
+    });
+  } else {
+    callBtn.style.display = "none";
+    copyBtn.style.display = "none";
+    note.textContent = "";
+  }
+})();
+</script>
+</body>
+</html>
